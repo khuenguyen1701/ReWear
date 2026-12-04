@@ -405,14 +405,22 @@ export default function Wardrobe() {
           className="add-button"
           onClick={() => navigate("/add-clothing")}
         >
-          + Add Clothing
+          Add Item
         </button>
 
         <button
           className="add-button"
           onClick={() => navigate("/wardrobe/analytics")}
         >
-          View Wardrobe Insights
+         Wardrobe Analytics
+        </button>
+
+        <button
+          type="button"
+          className="add-button"
+          onClick={() => navigate("/outfits")}
+        >
+          Create Outfit
         </button>
       </div>
 

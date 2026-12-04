@@ -1,0 +1,96 @@
+
+.quick-add-page {
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 24px;
+  font-family: Georgia, serif;
+  color: #4f5b2a;
+}
+
+.quick-add-page h1 {
+  font-size: 36px;
+  margin-bottom: 10px;
+}
+
+.quick-add-description {
+  color: #666;
+  margin-bottom: 28px;
+}
+
+.quick-add-select {
+  display: inline-block;
+  background: #ead1bb;
+  padding: 14px 24px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.quick-add-select input {
+  display: none;
+}
+
+.quick-add-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 18px;
+  margin-top: 28px;
+}
+
+.quick-add-card {
+  background: #f5efe3;
+  border-radius: 12px;
+  padding: 12px;
+  text-align: center;
+}
+
+.quick-add-card img {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.quick-add-card p {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.quick-add-card button,
+.quick-add-actions button {
+  border: none;
+  background: #ead1bb;
+  color: #4f5b2a;
+  padding: 10px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.quick-add-card button:hover,
+.quick-add-actions button:hover {
+  opacity: 0.85;
+}
+
+.quick-add-status {
+  font-weight: bold;
+}
+
+.quick-add-message {
+  color: #9b4b36;
+}
+
+.quick-add-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.quick-add-actions button:last-child {
+  background: #4f5b2a;
+  color: white;
+}
+
+.quick-add-actions button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

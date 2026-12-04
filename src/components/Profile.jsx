@@ -57,16 +57,17 @@ export default function Profile() {
           </span>
         </Link>
 
-        {/* Suggest Outfit */}
-        <Link to="/suggest-outfit" className="profile-card">
-          <h2>Suggest Outfit</h2>
+        {/* Outfit Generator */}
+        <Link to="/outfits/generate" className="profile-card">
+          <h2>Outfit Generator</h2>
 
           <p>
-            Find outfit ideas using clothes you already own.
+            Discover new outfit combinations from your wardrobe
+            based on season and occasion.
           </p>
 
           <span className="card-button">
-            Find an Outfit →
+            Generate Outfits →
           </span>
         </Link>
 

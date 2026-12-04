@@ -38,7 +38,7 @@ const SignUpForm = () => {
       return "Password must contain at least one number.";
     }
 
-    if (!/[^A-Za-z0-9]/.test(password)) {
+    if (!/[^A-Za-z0-9\s]/.test(password)) {
       return "Password must contain at least one special character.";
     }
 
@@ -87,6 +87,23 @@ const SignUpForm = () => {
 
     if (!username.trim()) {
       setMessage("Please enter your username.");
+      return;
+    }
+
+    if (!email.trim()) {
+      setMessage("Please enter your email address.");
+      return;
+    }
+
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!emailPattern.test(email.trim())) {
+      setMessage("Please enter a valid email address.");
+      return;
+    }
+
+    if (!password) {
+      setMessage("Please enter your password.");
       return;
     }
 
@@ -172,6 +189,7 @@ const SignUpForm = () => {
       <form
         className="signup-form"
         onSubmit={handleSubmit}
+        noValidate
       >
         <h2>Sign Up</h2>
 

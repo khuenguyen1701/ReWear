@@ -1,0 +1,544 @@
+
+.generator-page {
+  --olive: #4f5b2a;
+  --cream: #f5efe3;
+  --peach: #ead1bb;
+  --border: #c6bcae;
+  --muted: #777365;
+
+  min-height: 100vh;
+  background: var(--peach);
+  color: var(--olive);
+  font-family: Georgia, serif;
+  padding: 120px 0 60px;
+  text-align: left;
+}
+
+.generator-page,
+.generator-page * {
+  box-sizing: border-box;
+}
+
+/* Navigation */
+
+.generator-page .generator-navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 80px;
+  background: var(--cream);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 6%;
+  z-index: 1000;
+}
+
+.generator-page .generator-navbar a {
+  color: var(--olive);
+  text-decoration: none;
+}
+
+.generator-page .generator-logo {
+  font-size: 30px;
+  font-weight: bold;
+}
+
+.generator-page .generator-navbar nav {
+  display: flex;
+  gap: 12px;
+}
+
+.generator-page .generator-navbar nav a {
+  background: var(--olive);
+  color: var(--cream);
+  padding: 10px 16px;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+/* Page layout */
+
+.generator-page .generator-container {
+  max-width: 1350px;
+  margin: 0 auto;
+  padding: 0 35px;
+}
+
+.generator-page .generator-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-bottom: 30px;
+}
+
+.generator-page h1 {
+  font-size: clamp(32px, 4vw, 46px);
+  font-weight: 400;
+  margin: 0 0 10px;
+  color: var(--olive);
+}
+
+.generator-page .generator-heading p {
+  color: var(--muted);
+  margin: 0;
+  font-size: 15px;
+}
+
+.generator-page .generator-switch-link {
+  color: var(--olive);
+  font-size: 14px;
+  text-underline-offset: 4px;
+}
+
+/* Generator controls */
+
+.generator-page .generator-panel {
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 28px;
+  margin-bottom: 35px;
+}
+
+.generator-page .generator-panel-heading > span {
+  display: none;
+}
+
+.generator-page .generator-panel-heading h2 {
+  font-size: 26px;
+  font-weight: 400;
+  margin: 0 0 8px;
+}
+
+.generator-page .generator-panel-heading p {
+  font-size: 14px;
+  color: var(--muted);
+  margin: 0 0 24px;
+}
+
+.generator-page .generator-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr minmax(160px, 0.8fr);
+  align-items: end;
+  gap: 18px;
+}
+
+.generator-page .generator-controls label {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+  font-size: 14px;
+}
+
+.generator-page .generator-controls select {
+  width: 100%;
+  height: 46px;
+  background: #fffaf2;
+  color: var(--olive);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 10px 14px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.generator-page button {
+  background: var(--olive);
+  color: var(--cream);
+  border: 1px solid var(--olive);
+  border-radius: 4px;
+  padding: 12px 18px;
+  font: inherit;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.generator-page button:hover:not(:disabled) {
+  background: #3c4720;
+}
+
+.generator-page button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.generator-page .generator-controls button {
+  min-height: 46px;
+}
+
+/* Results heading */
+
+.generator-page .generator-results-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.generator-page .generator-results-heading h2 {
+  font-size: 28px;
+  font-weight: 400;
+  margin: 0 0 7px;
+}
+
+.generator-page .generator-results-heading p,
+.generator-page .generator-results-heading > span {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 0;
+}
+
+/* Outfit cards */
+
+.generator-page .generator-results {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.generator-page .generator-result {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 24px;
+}
+
+.generator-page .generator-result-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.generator-page .generator-outfit-number {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  color: var(--muted);
+  margin-bottom: 7px;
+}
+
+.generator-page .generator-result h3 {
+  font-size: 23px;
+  font-weight: 400;
+  margin: 0;
+}
+
+.generator-page .generator-score {
+  color: var(--olive);
+  background: #e2e7d4;
+  border-radius: 4px;
+  padding: 9px 12px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+/* Clothing previews */
+
+.generator-page .generator-images {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.generator-page .generator-clothing {
+  min-width: 0;
+}
+
+.generator-page .generator-image {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  max-height: 260px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #e8e1d2;
+  overflow: hidden;
+  border-radius: 3px;
+}
+
+.generator-page .generator-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.25s ease;
+}
+
+.generator-page .generator-image:hover img {
+  transform: scale(1.04);
+}
+
+.generator-page .generator-image span {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.generator-page .generator-clothing p {
+  font-size: 14px;
+  line-height: 1.4;
+  margin: 10px 0 0;
+  overflow-wrap: anywhere;
+}
+
+/* Outfit explanation */
+
+.generator-page .generator-why {
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+  margin-bottom: 20px;
+}
+
+.generator-page .generator-why h4 {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0 0 8px;
+}
+
+.generator-page .generator-why p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0 0 12px;
+}
+
+.generator-page .generator-why > span {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* Save outfit */
+
+.generator-page .generator-save {
+  width: 100%;
+  margin-top: auto;
+}
+
+.generator-page .generator-save.saved {
+  background: #e2e7d4;
+  border-color: #a8b28d;
+  color: var(--olive);
+  opacity: 1;
+}
+
+/* Missing clothing */
+
+.generator-page .generator-missing {
+  margin-top: auto;
+  padding: 14px 16px;
+  background: #f2e2c9;
+  border-radius: 4px;
+  color: #856332;
+  font-size: 14px;
+}
+
+.generator-page .generator-missing p {
+  line-height: 1.5;
+  margin: 0 0 8px;
+}
+
+.generator-page .generator-missing a,
+.generator-page .generator-empty a,
+.generator-page .generator-success a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+/* Empty states and messages */
+
+.generator-page .generator-empty {
+  text-align: center;
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 45px 20px;
+}
+
+.generator-page .generator-empty p {
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.generator-page .generator-status {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.generator-page .generator-error,
+.generator-page .generator-success {
+  padding: 14px 18px;
+  border-radius: 4px;
+  margin: 0 0 22px;
+  font-size: 14px;
+}
+
+.generator-page .generator-error {
+  background: #f3d9d4;
+  color: #9b3027;
+}
+
+.generator-page .generator-success {
+  background: #e2e7d4;
+  color: #356447;
+}
+
+/* Accessibility */
+
+.generator-page button:focus-visible,
+.generator-page select:focus-visible,
+.generator-page a:focus-visible {
+  outline: 2px solid var(--olive);
+  outline-offset: 3px;
+}
+
+/* Tablet */
+
+@media (max-width: 950px) {
+  .generator-page .generator-container {
+    padding: 0 24px;
+  }
+
+  .generator-page .generator-result {
+    padding: 18px;
+  }
+
+  .generator-page .generator-images {
+    grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 700px) {
+  .generator-page {
+    padding: 100px 0 35px;
+  }
+
+  .generator-page .generator-navbar {
+    height: 70px;
+    padding: 0 16px;
+  }
+
+  .generator-page .generator-logo {
+    font-size: 23px;
+  }
+
+  .generator-page .generator-navbar nav {
+    gap: 6px;
+  }
+
+  .generator-page .generator-navbar nav a {
+    padding: 9px;
+    font-size: 12px;
+  }
+
+  .generator-page .generator-container {
+    padding: 0 16px;
+  }
+
+  .generator-page .generator-panel {
+    padding: 20px;
+  }
+
+  .generator-page .generator-controls {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .generator-page .generator-controls button {
+    grid-column: 1 / -1;
+  }
+
+  .generator-page .generator-results {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .generator-page .generator-images {
+    grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+  }
+
+  .generator-page .generator-results-heading h2 {
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 380px) {
+  .generator-page .generator-controls {
+    grid-template-columns: 1fr;
+  }
+
+  .generator-page .generator-result-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .generator-page * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* Outfit preferences */
+
+.generator-page .generator-controls {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.generator-page .generator-controls .generator-checkbox {
+  grid-column: span 2;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  align-self: center;
+  gap: 9px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.generator-page .generator-checkbox input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--olive);
+  cursor: pointer;
+}
+
+.generator-page .generator-controls > button {
+  grid-column: span 2;
+  min-height: 46px;
+}
+
+@media (max-width: 950px) {
+  .generator-page .generator-controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .generator-page .generator-controls .generator-checkbox,
+  .generator-page .generator-controls > button {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 380px) {
+  .generator-page .generator-controls {
+    grid-template-columns: 1fr;
+  }
+}
